@@ -11,9 +11,11 @@
   function iconArrow() { return `<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`; }
   function card(p, assetPrefix = '') {
     const projectLink = `${assetPrefix}project.html?slug=${encodeURIComponent(p.slug)}`;
+    const imagePath = String(p.image || '').trim();
+    const image = imagePath ? `<div class="project-art"><img src="${assetPrefix}${escapeHTML(imagePath)}" alt="${escapeHTML(p.imageAlt || '')}" loading="lazy"></div>` : '';
     return `<article class="project-card">
       <a class="card-main-link" href="${projectLink}" aria-label="Read ${escapeHTML(p.title)} project details">
-        <div class="project-art"><img src="${assetPrefix}${escapeHTML(p.image)}" alt="${escapeHTML(p.imageAlt || '')}" loading="lazy"></div>
+        ${image}
         <div class="project-card-body">
           <div class="project-meta"><span>${escapeHTML(p.category)}</span><span class="meta-divider"></span><span>${escapeHTML(p.year)}</span></div>
           <div class="card-title-row"><h3>${escapeHTML(p.title)}</h3><span class="round-arrow" aria-hidden="true">${iconArrow()}</span></div>
@@ -107,19 +109,27 @@
     document.title = `${p.title} | ${data.name}`;
     const description = document.querySelector('meta[name="description"]');
     if(description) description.content = p.summary;
-    const repo = safeURL(p.repository) ? `<a class="button button-primary" href="${escapeHTML(p.repository)}" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a>` : '';
+    const repositoryURL = safeURL(p.repository);
+    const notebookURL = safeURL(p.notebook);
+    const repo = repositoryURL ? `<a class="button button-primary" href="${escapeHTML(repositoryURL)}" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a>` : '';
+    const notebook = notebookURL ? `<a class="button button-secondary" href="${escapeHTML(notebookURL)}" target="_blank" rel="noopener noreferrer">View Full Notebook <span aria-hidden="true">↗</span></a>` : '';
+    const projectLinks = [repo, notebook].filter(Boolean).join('');
+    const projectLinkStatus = repo && notebook ? 'Public source and notebook available below' : repo ? 'Public source available below' : notebook ? 'Public notebook available below' : 'Project links not yet published';
+    const imagePath = String(p.image || '').trim();
+    const heroImage = imagePath ? `<div class="detail-hero-image"><img src="${escapeHTML(imagePath)}" alt="${escapeHTML(p.imageAlt || '')}"></div>` : '';
+    const detailLayoutStyle = imagePath ? '' : ' style="margin-top:46px"';
     const back = p.level === 'undergraduate' ? 'undergraduate.html' : 'graduate.html';
     const backLabel = p.level === 'undergraduate' ? 'Undergraduate projects' : 'Graduate projects';
     content.innerHTML = `
       <div class="detail-heading"><a href="${back}" class="back-link">← Back to ${backLabel}</a><div class="eyebrow">${escapeHTML(p.category)} <span class="eyebrow-divider">/</span> ${escapeHTML(p.year)}</div>
       <h1>${escapeHTML(p.title)}<span class="heading-period">.</span></h1><p class="detail-lede">${escapeHTML(p.summary)}</p>
       <div class="tags detail-tags">${(p.technologies || []).map(t=>`<span class="tag">${escapeHTML(t)}</span>`).join('')}</div></div>
-      <div class="detail-hero-image"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.imageAlt || '')}"></div>
-      <div class="detail-layout"><div class="detail-main">
+      ${heroImage}
+      <div class="detail-layout"${detailLayoutStyle}><div class="detail-main">
         <section><div class="section-number">01 / The question</div><h2>${escapeHTML(p.question)}</h2><p>${escapeHTML(p.overview)}</p></section>
         <section><div class="section-number">02 / Methodology</div><h2>Approach and methods</h2><ul class="method-list">${(p.methods||[]).map(m=>`<li>${escapeHTML(m)}</li>`).join('')}</ul></section>
         <section><div class="section-number">03 / Reflection</div><h2>What I took away</h2><p>${escapeHTML(p.takeaway)}</p></section>
-      </div><aside class="detail-aside"><div class="aside-panel"><span class="aside-label">Project context</span><p>${escapeHTML(p.course)}</p><div class="aside-separator"></div><span class="aside-label">Year</span><p>${escapeHTML(p.year)}</p><div class="aside-separator"></div><span class="aside-label">Repository</span><p>${repo ? 'Public source available below' : 'Source link not yet published'}</p>${repo}<div class="aside-note">${escapeHTML(p.note || '')}</div></div></aside></div>
+      </div><aside class="detail-aside"><div class="aside-panel"><span class="aside-label">Project context</span><p>${escapeHTML(p.course)}</p><div class="aside-separator"></div><span class="aside-label">Year</span><p>${escapeHTML(p.year)}</p><div class="aside-separator"></div><span class="aside-label">Project links</span><p>${projectLinkStatus}</p>${projectLinks}<div class="aside-note">${escapeHTML(p.note || '')}</div></div></aside></div>
       <div class="detail-end"><span>Next up</span><a class="text-link" href="${back}">Explore more work ${iconArrow()}</a></div>`;
   }
 
