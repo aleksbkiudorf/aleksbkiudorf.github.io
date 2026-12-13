@@ -111,10 +111,12 @@
     if(description) description.content = p.summary;
     const repositoryURL = safeURL(p.repository);
     const notebookURL = safeURL(p.notebook);
+    const demoURL = safeURL(p.demo);
     const repo = repositoryURL ? `<a class="button button-primary" href="${escapeHTML(repositoryURL)}" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a>` : '';
-    const notebook = notebookURL ? `<a class="button button-secondary" href="${escapeHTML(notebookURL)}" target="_blank" rel="noopener noreferrer">View Full Notebook <span aria-hidden="true">↗</span></a>` : '';
-    const projectLinks = [repo, notebook].filter(Boolean).join('');
-    const projectLinkStatus = repo && notebook ? 'Public source and notebook available below' : repo ? 'Public source available below' : notebook ? 'Public notebook available below' : 'Project links not yet published';
+    const notebook = notebookURL ? `<a class="button button-secondary" href="${escapeHTML(notebookURL)}" target="_blank" rel="noopener noreferrer">View code &amp; outputs <span aria-hidden="true">↗</span></a>` : '';
+    const demo = demoURL ? `<a class="button button-secondary" href="${escapeHTML(demoURL)}" target="_blank" rel="noopener noreferrer">Open live demo <span aria-hidden="true">↗</span></a>` : '';
+    const projectLinks = [repo, notebook, demo].filter(Boolean).join('');
+    const projectLinkStatus = projectLinks ? 'Public code, results, and project links are available below.' : 'Project links not yet published';
     const imagePath = String(p.image || '').trim();
     const heroImage = imagePath ? `<div class="detail-hero-image"><img src="${escapeHTML(imagePath)}" alt="${escapeHTML(p.imageAlt || '')}"></div>` : '';
     const detailLayoutStyle = imagePath ? '' : ' style="margin-top:46px"';

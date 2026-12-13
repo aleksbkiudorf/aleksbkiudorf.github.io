@@ -3,3 +3,12 @@ venv/
 .venv/
 .DS_Store
 .idea/
+
+# Public portfolio projects include code and saved outputs, not source datasets.
+projects/**/*.csv
+projects/**/data/
+projects/**/datasets/
+projects/**/images/
+projects/**/models/
+projects/**/*.pt
+projects/**/*.pth

@@ -15,12 +15,11 @@ window.PORTFOLIO = {
   name: "Aleksander Kiudorf",
   initials: "AK",
   field: "Management Analytics · Finance · Machine Learning",
-  shortBio: "I'm a Master of Management in Analytics student at McGill University with a background in finance and data science from the University of Toronto. I enjoy connecting analytical methods with practical business problems.",
-  personal: "My interests span machine learning, financial modelling, operations, and how technical work translates into better decisions. I value clear communication as much as sound methodology.",
-  // Keep blank until these details are confirmed; blank links do not appear on the site.
-  email: "",
-  linkedin: "",
-  github: "",
+  shortBio: "I'm a Master of Management in Analytics candidate at McGill University with a Bachelor of Commerce from the University of Toronto. My work combines machine learning, finance, optimization, and research with a focus on models that support practical decisions.",
+  personal: "I'm building toward analytics and machine-learning roles where technical modelling, business judgment, and clear communication matter equally. Across credit risk, computer vision, financial forecasting, and operations, I am most interested in whether a result generalizes, which assumptions it depends on, and how it changes a decision.",
+  email: "aleksander.kiudorf@mail.mcgill.ca",
+  linkedin: "https://www.linkedin.com/in/aleksander-kiudorf/",
+  github: "https://github.com/aleksbkiudorf",
   projects: [
     {
       slug: "credit-risk-loan-pricing",
@@ -41,7 +40,7 @@ window.PORTFOLIO = {
         "Compared a baseline linear specification with selected feature transformations, including a polynomial test, using out-of-sample R² and MAE."
       ],
       takeaway: "The project reinforced the importance of careful feature preparation, transparent baselines, and measuring whether additional complexity meaningfully improves prediction.",
-      note: "The linked notebook uses a public, synthetic credit-risk dataset and presents the results as an analytical benchmark rather than a lending recommendation.",
+      note: "The notebook includes the complete analysis and saved outputs, but the source dataset is not redistributed. Results are an analytical benchmark rather than a lending recommendation.",
       repository: "https://github.com/aleksbkiudorf/aleksbkiudorf.github.io/tree/main/projects/graduate/predicting-interest-rates",
       notebook: "https://github.com/aleksbkiudorf/aleksbkiudorf.github.io/blob/main/projects/graduate/predicting-interest-rates/project_final.ipynb",
       featured: true
@@ -63,9 +62,54 @@ window.PORTFOLIO = {
         "Examined heterogeneous treatment-effect estimates by borrower profile and used a random-common-cause refutation as a limited robustness check."
       ],
       takeaway: "Agreement across estimators strengthened the evidence for a positive association, but it did not remove the possibility of unobserved confounding. The analysis was most useful for showing how clearly causal assumptions and limitations need to be stated.",
-      note: "The notebook uses a public, synthetic dataset. Its estimates are an observational analysis, not evidence of a fair or required loan-pricing premium.",
+      note: "The notebook includes the complete analysis and saved outputs, but the source dataset is not redistributed. Its estimates are observational, not evidence of a fair or required loan-pricing premium.",
       repository: "https://github.com/aleksbkiudorf/aleksbkiudorf.github.io/tree/main/projects/graduate/causal-credit-risk",
       notebook: "https://github.com/aleksbkiudorf/aleksbkiudorf.github.io/blob/main/projects/graduate/causal-credit-risk/causal_inference_v1.ipynb",
+      featured: true
+    },
+    {
+      slug: "salmon-scout",
+      level: "graduate",
+      title: "Salmon Scout: BC Salmon Classifier",
+      category: "Computer vision",
+      course: "MGSC 673 · Introduction to AI & Deep Learning",
+      year: "2026",
+      summary: "A seven-class computer-vision system that identifies British Columbia salmonids from photographs and returns its three most likely species through a Streamlit interface.",
+      technologies: ["Python", "PyTorch", "ResNet-50", "Streamlit"],
+      question: "Can transfer learning distinguish seven visually similar salmonid categories from a single catch photograph?",
+      overview: "I assembled a traceable 700-image dataset covering Atlantic, Chinook, Chum, Coho, Pink, Sockeye, and Steelhead, then compared fourteen model configurations in a controlled sequence. The final validation-selected ResNet-50 achieved 78.57% accuracy and 78.27% weighted F1 on a 140-image test set, with the correct species in its top three predictions 95.00% of the time.",
+      methods: [
+        "Fine-tuned an ImageNet-pretrained ResNet-50 using careful augmentation, 384 × 384 inputs, layer-four fine-tuning, and label smoothing.",
+        "Compared fourteen configurations one change at a time, selected checkpoints using validation performance, and used the test set only after model selection.",
+        "Built a Streamlit interface that accepts an image and displays ranked species probabilities while preserving an explicit experimental-use warning."
+      ],
+      takeaway: "The held-out test results were promising, but performance dropped sharply on thirteen external catch photographs: only two were classified correctly, although eight placed the correct species in the top three. That gap was the most important result because it showed how strongly background, image quality, life stage, and dataset construction affect real-world generalization.",
+      note: "This is an experimental identification aid, not a definitive biological identification and not a basis for retention decisions. Training and external-evaluation images, labels, and source records are not redistributed.",
+      repository: "https://github.com/aleksbkiudorf/salmon_classifier",
+      notebook: "https://github.com/aleksbkiudorf/salmon_classifier/blob/main/salmon_classifier.ipynb",
+      demo: "https://salmonclassifier.streamlit.app/",
+      featured: true
+    },
+    {
+      slug: "sleep-fatigue-prediction",
+      level: "graduate",
+      title: "Predicting Next-Day Fatigue",
+      category: "Multivariate modelling",
+      course: "MGSC 661 · Multivariate Statistics",
+      year: "2026",
+      summary: "Comparing linear and nonlinear models to predict next-day fatigue from sleep, bedtime screen use, and lifestyle measures.",
+      technologies: ["Python", "scikit-learn", "XGBoost", "Neural networks"],
+      question: "How much can sleep, bedtime technology use, and lifestyle measures tell us about next-day fatigue?",
+      overview: "Our team modelled a self-reported fatigue score using fifteen predictors and 8,500 synthetic observations. We used a fixed 80/20 train-test split and the same five-fold cross-validation design for every model, allowing us to compare full and parsimonious OLS, Ridge, Lasso, Elastic Net, random forest, XGBoost, and a neural network on a consistent basis.",
+      methods: [
+        "Built a shared preprocessing and evaluation pipeline with one-hot encoding, standardization where required, grid search, and predictions constrained to the original 1–10 fatigue scale.",
+        "Compared predictor blocks to separate the value of bedtime technology and lifestyle information from direct sleep measures.",
+        "Used robust OLS inference, held-out test error, and permutation importance to distinguish explanatory findings from predictive performance."
+      ],
+      takeaway: "The neural network produced the lowest test RMSE at 0.5589, about 16% below full OLS, while XGBoost was close behind. Sleep measures carried most of the predictive signal: models using only technology and lifestyle variables were substantially weaker. Because the dataset is synthetic and the target is self-reported, the results are best treated as a controlled modelling comparison rather than evidence about real people.",
+      note: "This was a group project with Alessandro Boccanfuso, Fidan Shiraliyeva, and Thierry Savaria. The published report notebook contains the full code and saved outputs; the synthetic source dataset is not redistributed.",
+      repository: "https://github.com/aleksbkiudorf/aleksbkiudorf.github.io/tree/main/projects/graduate/sleep-fatigue-prediction",
+      notebook: "https://github.com/aleksbkiudorf/aleksbkiudorf.github.io/blob/main/projects/graduate/sleep-fatigue-prediction/report_code.ipynb",
       featured: true
     },
     {
@@ -89,7 +133,7 @@ window.PORTFOLIO = {
       takeaway: "Diagnostic tests matter alongside predictive fit. In this analysis, the Durbin–Watson statistic was approximately 1.99, while White’s test indicated heteroskedasticity.",
       note: "The summary reflects a course analysis. Confirm the material and dataset can be publicly redistributed before linking any files.",
       repository: "",
-      featured: true
+      featured: false
     },
     {
       slug: "country-risk-clustering",
