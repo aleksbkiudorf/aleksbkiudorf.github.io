@@ -3,6 +3,8 @@ venv/
 .venv/
 .DS_Store
 .idea/
+__pycache__/
+*.pyc
 
 # Public portfolio projects include code and saved outputs, not source datasets.
 projects/**/*.csv

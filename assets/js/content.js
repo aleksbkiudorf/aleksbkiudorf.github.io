@@ -85,8 +85,8 @@ window.PORTFOLIO = {
       ],
       takeaway: "The held-out test results were promising, but performance dropped sharply on thirteen external catch photographs: only two were classified correctly, although eight placed the correct species in the top three. That gap was the most important result because it showed how strongly background, image quality, life stage, and dataset construction affect real-world generalization.",
       note: "This is an experimental identification aid, not a definitive biological identification and not a basis for retention decisions. Training and external-evaluation images, labels, and source records are not redistributed.",
-      repository: "https://github.com/aleksbkiudorf/salmon_classifier",
-      notebook: "https://github.com/aleksbkiudorf/salmon_classifier/blob/main/salmon_classifier.ipynb",
+      repository: "https://github.com/aleksbkiudorf/aleksbkiudorf.github.io/tree/main/projects/graduate/salmon-scout",
+      notebook: "https://github.com/aleksbkiudorf/aleksbkiudorf.github.io/blob/main/projects/graduate/salmon-scout/salmon_classifier.ipynb",
       demo: "https://salmonclassifier.streamlit.app/",
       featured: true
     },

@@ -1,0 +1,13 @@
+streamlit>=1.40,<2
+altair>=5,<7
+folium>=0.18,<2
+streamlit-folium==0.27.4
+torch>=2.2,<3
+torchvision>=0.17,<1
+Pillow>=10,<13
+pandas>=2,<3
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+ipython>=8,<10
+ipykernel>=6,<8
+pillow-heif>=0.18,<2

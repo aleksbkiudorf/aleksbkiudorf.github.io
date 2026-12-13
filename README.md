@@ -8,7 +8,7 @@ My public portfolio for selected work in machine learning, finance, and applied 
 
 ### Graduate work
 
-- **Salmon Scout: BC Salmon Classifier** — transfer learning with ResNet-50, controlled model comparison, external-image testing, and a Streamlit interface. The code, saved analytical outputs, and demo live in the separate [salmon classifier repository](https://github.com/aleksbkiudorf/salmon_classifier); image data, labels, and source records are not redistributed.
+- **Salmon Scout: BC Salmon Classifier** — transfer learning with ResNet-50, controlled model comparison, external-image testing, and a Streamlit interface. The public project folder includes the modelling notebook, saved analytical outputs, and interface code; image data, labels, source records, and model weights are not redistributed.
 - **Predicting Next-Day Fatigue** — comparison of linear models, regularization, random forest, XGBoost, and a neural network using a consistent validation design.
 - **Credit Risk and Loan Pricing** — regression workflow for predicting loan interest rates and testing sensitivity to feature availability.
 - **Previous Default and Interest Rates** — observational causal analysis using DoWhy and treatment-effect models.
