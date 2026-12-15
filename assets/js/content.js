@@ -16,7 +16,7 @@ window.PORTFOLIO = {
   initials: "AK",
   field: "Management Analytics · Finance · Machine Learning",
   shortBio: "I'm a Master of Management in Analytics candidate at McGill University with a Bachelor of Commerce from the University of Toronto. My work combines machine learning, finance, optimization, and research with a focus on models that support practical decisions.",
-  personal: "I'm building toward analytics and machine-learning roles where technical modelling, business judgment, and clear communication matter equally. Across credit risk, computer vision, financial forecasting, and operations, I am most interested in whether a result generalizes, which assumptions it depends on, and how it changes a decision.",
+  personal: "I excel where technical modelling, business judgment, and clear communication matter equally. Across machine learning, statistics, economics, and operations, I am most interested in whether a result generalizes, which assumptions it depends on, and how it changes a decision.",
   email: "aleksander.kiudorf@mail.mcgill.ca",
   linkedin: "https://www.linkedin.com/in/aleksander-kiudorf/",
   github: "https://github.com/aleksbkiudorf",
